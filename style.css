@@ -1,0 +1,260 @@
+:root {
+  --wein: #6d1a2b;         /* Kopfzeile */
+  --wein-knopf: #8f2a3e;   /* Buttons normal */
+  --wein-hover: #b4475c;   /* Buttons beim Drüberfahren (heller) */
+  --wein-dunkel: #44101b;  /* aktive Seite / beim Anklicken (dunkler) */
+  --hintergrund: #fbf7f5;
+}
+
+body {
+  font-family: Georgia, sans-serif;
+  margin: 0;
+  background-color: var(--hintergrund);
+  color: #222222;
+}
+
+header {
+  background-color: var(--wein);
+  padding: 10px 20px;
+  text-align: center;
+  position: relative;
+}
+
+header h1 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-style: italic;
+  font-size: 2.2em;
+  color: white;
+  margin: 0 0 8px 0;
+}
+
+/* ---------- Logo: Yak auf einer Wiese ---------- */
+
+.logo {
+  position: absolute;
+  left: 20px;
+  top: 10px;
+  display: block;
+  width: 110px;
+  height: 110px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 2px solid white;
+  box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.2), 0 4px 14px rgba(0, 0, 0, 0.45);
+  transition: transform 0.2s;
+}
+
+.logo:hover {
+  transform: scale(1.06);
+}
+
+/* Hintergrund: blauer Himmel, Wolken, grüne Hügel und Blumen – leicht verschwommen */
+.logo::before {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  filter: blur(2.5px);
+  background:
+    /* Blumen */
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 32'%3E%3Cpath d='M10 12 V32' stroke='%232e7d32' stroke-width='2'/%3E%3Cg fill='%23ff6fa5'%3E%3Ccircle cx='10' cy='5' r='4'/%3E%3Ccircle cx='15' cy='9' r='4'/%3E%3Ccircle cx='13' cy='15' r='4'/%3E%3Ccircle cx='7' cy='15' r='4'/%3E%3Ccircle cx='5' cy='9' r='4'/%3E%3C/g%3E%3Ccircle cx='10' cy='10' r='3' fill='%23ffd23f'/%3E%3C/svg%3E") no-repeat 90% 92% / 22% 34%,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 32'%3E%3Cpath d='M10 12 V32' stroke='%232e7d32' stroke-width='2'/%3E%3Cg fill='%23fff3a0'%3E%3Ccircle cx='10' cy='5' r='4'/%3E%3Ccircle cx='15' cy='9' r='4'/%3E%3Ccircle cx='13' cy='15' r='4'/%3E%3Ccircle cx='7' cy='15' r='4'/%3E%3Ccircle cx='5' cy='9' r='4'/%3E%3C/g%3E%3Ccircle cx='10' cy='10' r='3' fill='%23f39c12'/%3E%3C/svg%3E") no-repeat 12% 94% / 15% 23%,
+    /* Hügel */
+    radial-gradient(ellipse 90% 45% at 25% 100%, #5fb83a 0 70%, transparent 71%),
+    radial-gradient(ellipse 110% 40% at 85% 100%, #3f9a2c 0 70%, transparent 71%),
+    /* Wolken */
+    radial-gradient(ellipse 22% 9% at 25% 22%, rgba(255, 255, 255, 0.95) 0 60%, transparent 70%),
+    radial-gradient(ellipse 18% 7% at 75% 30%, rgba(255, 255, 255, 0.85) 0 60%, transparent 70%),
+    /* Himmel */
+    linear-gradient(#1f6fd1, #7fc0f5 70%);
+}
+
+.logo img {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  filter: drop-shadow(0 2px 3px rgba(0, 0, 0, 0.35));
+}
+
+/* Auf schmalen Bildschirmen: Logo über dem Titel statt daneben */
+@media (max-width: 1000px) {
+  .logo {
+    position: relative;
+    left: auto;
+    top: auto;
+    display: inline-block;
+    width: 80px;
+    height: 80px;
+    margin: 4px 0 10px;
+  }
+}
+
+/* ---------- Startseite ---------- */
+
+.intro {
+  font-size: 1.15em;
+  line-height: 1.6;
+}
+
+main p {
+  line-height: 1.6;
+}
+
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+nav a {
+  width: 120px;
+  padding: 10px 0;
+  text-align: center;
+  color: white;
+  text-decoration: none;
+  background-color: var(--wein-knopf);
+  border-radius: 8px;
+  transition: background-color 0.15s;
+}
+
+nav a:hover {
+  background-color: var(--wein-hover);
+}
+
+nav a.aktiv,
+nav a:active {
+  background-color: var(--wein-dunkel);
+  font-weight: bold;
+}
+
+main {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+
+/* ---------- Bücher ---------- */
+
+.pfad {
+  font-size: 0.9em;
+  margin-bottom: 20px;
+  color: #666;
+}
+.pfad a { color: var(--wein-knopf); text-decoration: none; }
+.pfad a:hover { text-decoration: underline; }
+
+.kategorien {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 30px;
+}
+.kategorien a {
+  padding: 8px 16px;
+  background-color: var(--wein-knopf);
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+  transition: background-color 0.15s;
+}
+.kategorien a:hover { background-color: var(--wein-hover); }
+.kategorien a:active,
+.kategorien a.aktiv { background-color: var(--wein-dunkel); }
+
+.regal {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+  margin-bottom: 40px;
+}
+
+.buch {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  background-color: white;
+  border-radius: 8px;
+  padding: 12px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+}
+.buch:hover { box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25); }
+
+.buch img {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: 4px;
+  background-color: #ddd;
+}
+
+.zitat { font-style: italic; font-size: 0.9em; margin: 10px 0; }
+.meta { font-size: 0.85em; color: #555; margin: 0; }
+
+/* Review-Seite */
+.review-kopf {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+  margin-bottom: 30px;
+}
+.review-kopf img {
+  width: 220px;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+
+@media (max-width: 650px) {
+  .regal { grid-template-columns: 1fr; }
+  .review-kopf { flex-direction: column; }
+}
+
+/* ---------- Dropdown ---------- */
+.dropdown {
+  position: relative;
+}
+
+.dropdown > a {
+  display: block;
+}
+
+.dropdown-inhalt {
+  display: none;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 120px;
+  z-index: 30;
+}
+
+.dropdown:hover .dropdown-inhalt,
+.dropdown:focus-within .dropdown-inhalt {
+  display: block;
+}
+
+.dropdown-inhalt a {
+  display: block;
+  background-color: var(--wein-knopf);
+  border-radius: 0;
+  border-top: 1px solid #ffffff40;
+}
+
+.dropdown-inhalt a:hover {
+  background-color: var(--wein-hover);
+}
+
+.dropdown-inhalt a:active {
+  background-color: var(--wein-dunkel);
+}
+
+.dropdown-inhalt a:last-child {
+  border-radius: 0 0 8px 8px;
+}
+header {
+  z-index: 20;
+}

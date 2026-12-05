@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Einen eigenen Claude-Skill bauen – Großes Lernbuch 2.0</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header>
+  <a class="logo" href="index.html">
+    <img src="bilder/bilder.png" alt="Zur Startseite">
+  </a>
+  <h1>Großes Lernbuch 2.0</h1>
+</header>
+
+<main>
+  <div class="pfad">
+    <a href="index.html">KI</a> ›
+    <span>Einen eigenen Claude-Skill bauen</span>
+  </div>
+
+  <h2>Einen eigenen Claude-Skill bauen am Beispiel Anki-Karten</h2>
+
+  <h2>Einleitung</h2>
+  <p>Skills bieten in Claude ein enormes Potential, um wiederkehrende Aufgaben zu automatisieren und nach festen Regeln ablaufen zu lassen. Als ich das erste Mal einen Skill erstellt habe, um meine wenigen Emails zusammenfassen zu lassen und Vorschläge für Antworten zu bekommen, war ich weg vom Hocker. Es ist wirklich unglaublich, was KI Leisten kann, auch im Alltäglichen Bereich und bei vergleichsweise simplen Aufgaben.</p>
+  <p>Ein Skill agiert dabei immer als ausführender Baustein. Man stelle sich eine Küche vor: ein Koch, Rezepte, Kühlschrank, Herd. Das Rezept ist ein fester Ablauf von Schritten, die der Koch befolgt. Das Rezept ist also ein Skill.</p>
+
+  <h3>Wie man sich Vokabeln gut merkt</h3>
+  <p>Dieser Artikel hat zum Ziel anhand eines Anki-Karten-Generators zu zeigen, wie Skills funktionieren, wie man sie erstellt und wie diese aufgebaut sind. Vokabelkarten zu erstellen empfinde ich als langwierig. Ich selbst lerne beim Erstellen der Karten nicht die Bedeutung des Wortes. Daher kann man diesen Schritt sinnvoll und schnell durch Skills ersetzen. Ich habe mich oft in dem Problem wiedergefunden jedes Mal, wenn ich Vokabeln lernen wollte, diese entweder händisch einzutippen oder Claude zu sagen, wie es die Karten erstellen soll. Jede Karte sah danach etwas anders aus und wenn ich eine Stunde lang Vokabelkarten erstellt habe, hatten diese immer mehr Fehler.</p>
+
+  <h3>Für wen der Artikel ist und wie lange es dauert</h3>
+  <p>Ich selbst bin Beginner im Bereich der KI und denke, dass gerade deshalb Anfänger von diesem Guide profitieren können, da wir die gleichen Fehler machen. Der Artikel geht Step-by-Step die Erstellung eines Skills durch.</p>
+
+  <h3>Voraussetzungen</h3>
+  <p>Zu Beginn einige Informationen: Ich selbst nutze das Claude Pro Abo und erstelle die Vokabelkarten für Anki. Ein Nachteil, den ich hier schonmal vorwegnehme, ist, dass der Skill auf mich zugeschnitten ist. Wollt ihr lieber eine andere Einteilung für eure Karten muss der Skill bearbeitet werden. Aber auch das packt Claude sehr einfach.</p>
+  <p>[Prompts]</p>
+
+  <h3>Download</h3>
+
+  <h3>Übersicht</h3>
+  <p>(Die Übersicht sollte im HAuptteil stehen bei: was skills sind)</p>
+
+  <h2>Hauptteil</h2>
+  <p>Zunächst eine Einführung in den Artikel. Ich gehe allgemein den Aufbau eines Skills durch, erkläre die Funktionsweise der einzelnen Bausteine und dann im Detail, wie ich meinen Skill an diesen Baustein angepasst habe.</p>
+  <p>Ein Skill setzt sich klassischerweise aus vier Bausteinen und drei Ebenen zusammen, die im folgenden erklärt werden. Wichtig zu wissen, ist, dass ein Skill immer nur geladen wird, wenn man ihn auch braucht. Sage ich Claude zum Beispiel, dass ich meine jährliche Finanzübersicht will, lädt er nicht den Vokabel Skill. Außerdem läuft ein Skill immer schrittweise ab und Claude sucht sich aus dem Skill das heraus, was er braucht.</p>
+
+  <h4>1. SKILL.md: Name und Beschreibung</h4>
+  <p>[Beispiel Bild eines Skills, farbig jeweils die einzelnen Teile markiert]</p>
+  <p>SKILL.md ist aus zwei Bereichen aufgebaut. Zunächst der YAML-Frontmatter. Das ist ein Bereich, der immer geladen wird, um zu entscheiden, ob der Skill gebraucht wird. Dieser setzt sich aus zwei Bereichen zusammen: name und description. Der Name wird nach folgenden System aufgebaut: anki-vokabeln. Keine Unterstriche oder Großbuchstaben, Wörter per Bindestrich trennen. In description schreibt man was der Skill macht und wann er eingesetzt wird: Was macht der Skill? Hauptaufgaben? Wann wird der Skill aktiviert? Wann wird der Skill nicht aktiviert.</p>
+  <p>Darunter gibt es eine Anleitung, die in Markdown geschrieben wird. Markdown ist eine Art, Texte zu formatieren. Die Anleitung enthält die konkreten Anweisungen, die der Skill durchgeht. Ganz oben stelle ich gerne die Sicherheitsregeln, da diese dann zuerst beachtet werden. Zum Beispiel: Lösche niemals bereits existierende Vokabelkarten ohne meine Zustimmung. Auch schreibt man hier Wege fürs Troubleshooting mit rein und verweist auf gute Beispiele in references/.</p>
+
+  <h4>4. scripts/</h4>
+  <h4>5. references/</h4>
+  <h4>6. assets/</h4>
+
+  <h3>Teil B: Wie der Skill arbeitet und besser wird</h3>
+  <h4>7. Stufenweises Laden</h4>
+  <h4>8. Prüfen und Testen</h4>
+  <h4>9. Fehlerbehandlung und Prüfregeln (evals.md)</h4>
+  <h4>10. Skills, die selbst lernen (memory.md)</h4>
+
+  <h2>Schluss</h2>
+  <h3>Das Ergebnis</h3>
+  <h3>Personalisieren und verbessern</h3>
+  <h3>Rückblick</h3>
+  <h3>Download</h3>
+
+  <h2>Checkliste</h2>
+  <h2>Begriffsliste</h2>
+  <h2>Prompt-Sammlung</h2>
+</main>
+
+</body>
+</html>
