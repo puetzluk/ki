@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Sport und KI">
+  <rect x="2" y="2" width="60" height="60" rx="14" fill="#11161f" stroke="#2a3342" stroke-width="2"/>
+  <!-- Puls (Sport) läuft in einen Netzwerkknoten (KI) über -->
+  <path d="M8 36 H20 L25 22 L31 46 L36 30 H42" fill="none" stroke="#e8562a" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M42 30 L50 22 M42 30 L50 38" stroke="#3a74f0" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="42" cy="30" r="4" fill="#3a74f0"/>
+  <circle cx="51" cy="21" r="3.2" fill="#3a74f0"/>
+  <circle cx="51" cy="39" r="3.2" fill="#3a74f0"/>
+</svg>

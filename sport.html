@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sport – Sport und KI</title>
+  <meta name="description" content="Texte, Anleitungen und Erfahrungen zu Sport, Ernährung und künstlicher Intelligenz.">
+  <link rel="icon" href="bilder/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="sport">
+
+<header class="kopf">
+  <div class="container">
+    <a class="marke" href="index.html">
+      <img src="bilder/logo.svg" alt="">
+      <span><span class="s">Sport</span> und <span class="k">KI</span></span>
+    </a>
+    <button class="menue-knopf" aria-label="Menü">☰</button>
+    <nav class="menue">
+      <a href="index.html">Start</a>
+      <a href="ki.html" class="ki-link">KI</a>
+      <div class="dd">
+        <a href="sport.html" class="sport-link aktiv">Sport ▾</a>
+        <div class="dd-inhalt">
+          <a href="sport.html#training">Training</a>
+          <a href="sport.html#ernaehrung">Ernährung</a>
+        </div>
+      </div>
+      <a href="index.html#artikel">Artikel</a>
+    </nav>
+  </div>
+</header>
+
+<section class="seitenkopf">
+  <div class="container">
+    <span class="etikett sport">Bereich</span>
+    <h1>Sport</h1>
+    <p>Texte über Training, Regeneration und Ernährung, möglichst wissenschaftlich begründet und aus eigener Erfahrung geprüft.</p>
+    <div class="unternav">
+      <a href="#training">Training</a>
+      <a href="#ernaehrung">Ernährung</a>
+    </div>
+  </div>
+</section>
+
+<section class="unterbereich" id="training">
+  <div class="container">
+    <h2>Training <small>/</small></h2>
+    <p>Belastung, Regeneration und Fortschritt.</p>
+    <div class="karten">
+      <div class="karte sport geplant zeigen" data-bereich="sport">
+        <div class="oben"><span class="bereich">Regeneration</span><span class="status">Geplant</span></div>
+        <h3>Eisbaden – was sagt die Forschung?</h3>
+        <p>Eine kurze wissenschaftliche Arbeit zu Kälteexposition, Wirkung und Grenzen.</p>
+        <span class="meta">Platzhalter</span>
+      </div>
+      <div class="karte sport geplant zeigen" data-bereich="sport">
+        <div class="oben"><span class="bereich">Training</span><span class="status">Geplant</span></div>
+        <h3>Trainingsplanung für Einsteiger</h3>
+        <p>Wie man Belastung, Pause und Fortschritt sinnvoll plant.</p>
+        <span class="meta">Platzhalter</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="unterbereich" id="ernaehrung">
+  <div class="container">
+    <h2>Ernährung <small>/</small></h2>
+    <p>Was der Körper für Training und Erholung braucht.</p>
+    <div class="karten">
+      <div class="karte sport geplant zeigen" data-bereich="sport ernaehrung">
+        <div class="oben"><span class="bereich">Ernährung</span><span class="status">Geplant</span></div>
+        <h3>Grundlagen der Sporternährung</h3>
+        <p>Makronährstoffe, Timing und was davon wirklich zählt.</p>
+        <span class="meta">Platzhalter</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="fuss">
+  <div class="container">
+    <span>© 2026 · Sport und KI</span>
+    <span><a href="ki.html">KI</a> · <a href="sport.html">Sport</a> · <a href="sport.html#ernaehrung">Ernährung</a></span>
+  </div>
+</footer>
+
+<button class="nach-oben" aria-label="Nach oben">↑</button>
+<script src="main.js"></script>
+</body>
+</html>
