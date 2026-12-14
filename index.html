@@ -1,178 +1,315 @@
 <!DOCTYPE html>
 <html lang="de">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Sport und KI</title>
-  <meta name="description" content="Texte, Anleitungen und Erfahrungen zu Sport, Ernährung und künstlicher Intelligenz.">
-  <link rel="icon" href="bilder/logo.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sport und KI</title>
+<meta name="description" content="Texte, Anleitungen und Erfahrungen zu Sport, Ernährung und künstlicher Intelligenz.">
+<link rel="icon" href="bilder/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #111113;
+    --bg-2: #18181b;
+    --line: #26262a;
+    --text: #e9e7e3;
+    --text-2: #9a9893;
+    --text-3: #6c6a66;
+    --sport: #a5493f;
+    --ki: #7a6a9c;
+    --accent: #c9c5bd;
+  }
+  body.mode-sport { --accent: var(--sport); }
+  body.mode-ki { --accent: var(--ki); }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Inter", system-ui, sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; text-decoration: none; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 32px; }
+
+  /* Kopfleiste: Zeile 1 mit Logo, Schalter, Links; Zeile 2 mit Rubriken */
+  header { position: sticky; top: 0; z-index: 10; background: rgba(17,17,19,0.92); backdrop-filter: blur(8px); }
+  .bar-1 { display: flex; align-items: center; justify-content: space-between; height: 64px; border-bottom: 1px solid var(--line); }
+  .logo { font-family: "Instrument Serif", serif; font-size: 28px; letter-spacing: 0.5px; cursor: pointer; }
+  .logo span { color: var(--accent); transition: color .3s; }
+  .switch { position: relative; display: flex; background: var(--bg-2); border: 1px solid var(--line); border-radius: 99px; padding: 3px; }
+  .switch button {
+    position: relative; z-index: 1; border: 0; background: none; color: var(--text-2);
+    font: 500 13px "Inter", sans-serif; padding: 7px 20px; border-radius: 99px; cursor: pointer; transition: color .25s;
+  }
+  .switch button.active { color: #fff; }
+  .switch .knob {
+    position: absolute; top: 3px; bottom: 3px; width: 0; border-radius: 99px; background: var(--accent);
+    transition: left .3s ease, width .3s ease, background .3s, opacity .3s; opacity: 0;
+  }
+  .bar-1 nav { display: flex; gap: 28px; font-size: 14px; color: var(--text-2); }
+  .bar-1 nav a:hover { color: var(--text); }
+
+  .bar-2 { display: flex; gap: 26px; height: 44px; align-items: center; font-size: 13px; color: var(--text-2); border-bottom: 1px solid var(--line); overflow-x: auto; }
+  .bar-2 a { white-space: nowrap; padding: 4px 0; border-bottom: 1px solid transparent; }
+  .bar-2 a:hover { color: var(--text); }
+  .bar-2 a.current { color: var(--text); border-bottom-color: var(--accent); }
+
+  /* Großes Bild: Fotos werden entsättigt und abgedunkelt, damit es ruhig bleibt */
+  .hero { padding: 40px 0 0; }
+  .hero-img {
+    position: relative; height: 520px; border-radius: 4px; overflow: hidden; background: #1c1c1f;
+  }
+  .hero-img img {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+    filter: saturate(0.35) brightness(0.62); transition: opacity .6s ease;
+  }
+  .hero-img::after {
+    content: ""; position: absolute; inset: 0;
+    background: linear-gradient(to top, rgba(17,17,19,0.85) 0%, rgba(17,17,19,0) 55%);
+  }
+  .hero-text { position: absolute; left: 40px; bottom: 40px; max-width: 640px; z-index: 1; }
+  .credit { position: absolute; right: 16px; bottom: 12px; z-index: 1; font-size: 11px; color: var(--text-3); }
+  .credit a:hover { color: var(--text-2); }
+  .eyebrow { font-size: 12px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--text-2); }
+  .eyebrow b { font-weight: 500; color: var(--accent); transition: color .3s; }
+  h1 { font-family: "Instrument Serif", serif; font-weight: 400; font-size: 76px; line-height: 1.02; margin-top: 14px; }
+  h1 em { color: var(--text-2); }
+
+  .intro { display: grid; grid-template-columns: 1fr 2fr; gap: 40px; padding: 64px 0 56px; border-bottom: 1px solid var(--line); }
+  .intro p { font-size: 20px; line-height: 1.55; color: var(--text); max-width: 620px; }
+  .intro .label { font-size: 13px; color: var(--text-3); }
+
+  .list-head { display: flex; justify-content: space-between; align-items: baseline; padding: 48px 0 18px; }
+  .list-head h2 { font-family: "Instrument Serif", serif; font-weight: 400; font-size: 36px; }
+  .list-head span { font-size: 13px; color: var(--text-3); }
+
+  /* Artikelliste */
+  .article {
+    display: grid; grid-template-columns: 160px 1fr 140px 90px; gap: 28px; align-items: center;
+    padding: 20px 0; border-top: 1px solid var(--line);
+  }
+  .articles .article:last-child { border-bottom: 1px solid var(--line); }
+  .article .thumb { height: 96px; border-radius: 3px; overflow: hidden; background: #1c1c1f; }
+  .article .thumb img { width: 100%; height: 100%; object-fit: cover; filter: saturate(0.3) brightness(0.7); transition: filter .4s; }
+  a.article:hover .thumb img { filter: saturate(0.8) brightness(0.85); }
+  .article h3 { font-weight: 500; font-size: 18px; }
+  .article p { font-size: 14px; color: var(--text-2); margin-top: 2px; }
+  .article .meta { font-size: 13px; color: var(--text-3); }
+  .article .tag { font-size: 12px; text-align: right; letter-spacing: .5px; }
+  .article .tag::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 8px; vertical-align: 1px; }
+  .article[data-area="sport"] .tag::before { background: var(--sport); }
+  .article[data-area="ki"] .tag::before { background: var(--ki); }
+  a.article:hover h3 { text-decoration: underline; text-underline-offset: 4px; text-decoration-color: var(--text-3); }
+  .article.geplant h3 { color: var(--text-2); }
+  .article.hidden { display: none; }
+
+  footer { padding: 80px 0 48px; display: flex; justify-content: space-between; gap: 24px; font-size: 13px; color: var(--text-3); }
+  footer a:hover { color: var(--text-2); }
+
+  @media (max-width: 760px) {
+    .wrap { padding: 0 18px; }
+    .bar-1 nav { display: none; }
+    h1 { font-size: 46px; }
+    .hero-img { height: 420px; }
+    .hero-text { left: 20px; bottom: 32px; right: 20px; }
+    .intro { grid-template-columns: 1fr; gap: 12px; }
+    .article { grid-template-columns: 90px 1fr; gap: 16px; }
+    .article .thumb { height: 64px; }
+    .article .meta, .article .tag { display: none; }
+    footer { flex-direction: column; }
+  }
+</style>
 </head>
 <body>
 
-<header class="kopf">
-  <div class="container">
-    <a class="marke" href="index.html">
-      <img src="bilder/logo.svg" alt="">
-      <span><span class="s">Sport</span> und <span class="k">KI</span></span>
-    </a>
-    <button class="menue-knopf" aria-label="Menü">☰</button>
-    <nav class="menue">
-      <a href="index.html" class="aktiv">Start</a>
-      <a href="ki.html" class="ki-link">KI</a>
-      <div class="dd">
-        <a href="sport.html" class="sport-link">Sport ▾</a>
-        <div class="dd-inhalt">
-          <a href="sport.html#training">Training</a>
-          <a href="sport.html#ernaehrung">Ernährung</a>
-        </div>
+<header>
+  <div class="wrap">
+    <div class="bar-1">
+      <a class="logo" id="logo">luk<span>.</span></a>
+      <div class="switch" id="switch">
+        <div class="knob" id="knob"></div>
+        <button data-mode="sport">Sport</button>
+        <button data-mode="ki">KI</button>
       </div>
-      <a href="#artikel">Artikel</a>
-    </nav>
+      <nav><a href="#artikel">Artikel</a><a href="sport.html">Sport</a><a href="ki.html">KI</a></nav>
+    </div>
+    <div class="bar-2" id="rubriken"></div>
   </div>
 </header>
 
-<!-- ===== Hero ===== -->
-<section class="hero">
-  <div class="raster-bg"></div>
-  <div class="blob sport"></div>
-  <div class="blob ki"></div>
-
-  <div class="container">
-    <p class="vorzeile">Lernen · Trainieren · Verstehen</p>
-    <h1><span class="s">Sport</span><span class="u">und</span><span class="k">KI</span></h1>
-
-    <svg class="puls" viewBox="0 0 640 80" aria-hidden="true">
-      <defs>
-        <linearGradient id="verlauf" x1="0" x2="1">
-          <stop offset="0" stop-color="#e8562a"/>
-          <stop offset=".55" stop-color="#e8562a"/>
-          <stop offset=".7" stop-color="#3a74f0"/>
-          <stop offset="1" stop-color="#3a74f0"/>
-        </linearGradient>
-      </defs>
-      <path d="M0 40 H170 L190 12 L215 70 L235 25 L250 40 H360 L380 40 L420 15 L460 40 L500 65 L540 40 H640"
-            fill="none" stroke="url(#verlauf)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-    </svg>
-
-    <p class="lead">Zwei Themen, ein Ansatz: Dinge selbst ausprobieren, verstehen und aufschreiben.
-      Hier sammle ich Anleitungen zu künstlicher Intelligenz und Texte über Training und Ernährung.</p>
-
-    <div class="knoepfe">
-      <a class="knopf sport" href="sport.html">Zum Sport →</a>
-      <a class="knopf ki" href="ki.html">Zur KI →</a>
+<main class="wrap">
+  <section class="hero">
+    <div class="hero-img">
+      <img id="heroImg" src="" alt="">
+      <div class="hero-text">
+        <div class="eyebrow" id="eyebrow"></div>
+        <h1 id="headline"></h1>
+      </div>
+      <div class="credit" id="credit"></div>
     </div>
-  </div>
-  <a class="scroll-hinweis" href="#welten">Scrollen ↓</a>
-</section>
+  </section>
 
-<!-- ===== Zwei Welten ===== -->
-<section class="abschnitt" id="welten">
-  <div class="container">
-    <span class="etikett sport zeigen">Worum es geht</span>
-    <h2 class="zeigen">Körper und Kopf</h2>
-    <p class="einleitung zeigen">Sport lehrt Geduld, Wiederholung und messbaren Fortschritt. Mit KI ist es ähnlich:
-      Wer versteht, wie die Werkzeuge funktionieren, holt deutlich mehr heraus. Beide Bereiche sind hier
-      getrennt sortiert, aber unter einem Dach.</p>
+  <section class="intro">
+    <div class="label" id="introLabel"></div>
+    <p id="introText"></p>
+  </section>
 
-    <div class="zwei">
-      <a class="welt sport zeigen" href="sport.html">
-        <div class="gross">Sport</div>
-        <p>Training, Regeneration und Ernährung, möglichst wissenschaftlich begründet.</p>
-        <div class="unter"><span class="chip">Training</span><span class="chip">Ernährung</span><span class="chip">Regeneration</span></div>
+  <section id="artikel">
+    <div class="list-head">
+      <h2 id="listTitle"></h2>
+      <span id="count"></span>
+    </div>
+
+    <div class="articles">
+      <a class="article" data-area="ki" href="skill-bauen.html">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1547394765-185e1e68f34e?w=400&q=70&auto=format&fit=crop" alt="Tastatur im Halbdunkel" loading="lazy"></div>
+        <div><h3>Einen eigenen Claude-Skill bauen</h3><p>Schritt für Schritt am Beispiel eines Anki-Vokabelkarten-Skills.</p></div>
+        <div class="meta">Anleitung, Entwurf</div>
+        <div class="tag">KI</div>
       </a>
-      <a class="welt ki zeigen" href="ki.html">
-        <div class="gross">KI</div>
-        <p>Anleitungen aus eigenen Projekten mit Claude: Skills, Prompts, Werkzeuge, ehrlich ausgewertet.</p>
-        <div class="unter"><span class="chip">Skills</span><span class="chip">Prompts</span><span class="chip">Projekte</span></div>
-      </a>
-    </div>
-
-    <div class="zahlen">
-      <div class="zahl zeigen"><b data-ziel="3">0</b><span>Sport-Artikel in Planung</span></div>
-      <div class="zahl zeigen"><b data-ziel="4">0</b><span>KI-Artikel (1 im Entwurf)</span></div>
-      <div class="zahl zeigen"><b data-ziel="2">0</b><span>Bereiche unter einem Dach</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== Artikel ===== -->
-<section class="abschnitt dunkler" id="artikel">
-  <div class="container">
-    <span class="etikett ki zeigen">Artikel</span>
-    <h2 class="zeigen">Neueste Texte</h2>
-    <p class="einleitung zeigen">Gestrichelte Karten sind geplant und erscheinen nach und nach.</p>
-
-    <div class="filter">
-      <button class="aktiv" data-filter="alle">Alle</button>
-      <button data-filter="ki">KI</button>
-      <button data-filter="sport">Sport</button>
-      <button data-filter="ernaehrung">Ernährung</button>
-    </div>
-
-    <div class="karten">
-      <a class="karte ki zeigen" data-bereich="ki" href="skill-bauen.html">
-        <div class="oben"><span class="bereich">KI · Skills</span><span class="status">Entwurf</span></div>
-        <h3>Einen eigenen Claude-Skill bauen</h3>
-        <p>Schritt für Schritt am Beispiel eines Anki-Vokabelkarten-Skills: Aufbau, Bausteine, Testen.</p>
-        <span class="meta">Anleitung · Anfänger</span>
-      </a>
-
-      <div class="karte sport geplant zeigen" data-bereich="sport">
-        <div class="oben"><span class="bereich">Sport · Regeneration</span><span class="status">Geplant</span></div>
-        <h3>Eisbaden – was sagt die Forschung?</h3>
-        <p>Eine kurze wissenschaftliche Arbeit zu Kälteexposition, Wirkung und Grenzen.</p>
-        <span class="meta">Platzhalter</span>
+      <div class="article geplant" data-area="sport">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1548236339-55676e0726e0?w=400&q=70&auto=format&fit=crop" alt="Schwimmer in eisigem Wasser" loading="lazy"></div>
+        <div><h3>Eisbaden</h3><p>Was die Forschung zu Kälteexposition, Wirkung und Grenzen sagt.</p></div>
+        <div class="meta">Recherche, geplant</div>
+        <div class="tag">Sport</div>
       </div>
-
-      <div class="karte ki geplant zeigen" data-bereich="ki">
-        <div class="oben"><span class="bereich">KI · Grundlagen</span><span class="status">Geplant</span></div>
-        <h3>Grundbegriffe: Skills, Repos, Agenten, Git</h3>
-        <p>Die wichtigsten Begriffe kurz und verständlich erklärt.</p>
-        <span class="meta">Platzhalter</span>
+      <div class="article geplant" data-area="ki">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=400&q=70&auto=format&fit=crop" alt="Netzwerkkabel in einem Serverschrank" loading="lazy"></div>
+        <div><h3>Grundbegriffe</h3><p>Skills, Repos, Agenten und Git, kurz erklärt.</p></div>
+        <div class="meta">Grundlagen, geplant</div>
+        <div class="tag">KI</div>
       </div>
-
-      <div class="karte sport geplant zeigen" data-bereich="sport">
-        <div class="oben"><span class="bereich">Sport · Training</span><span class="status">Geplant</span></div>
-        <h3>Trainingsplanung für Einsteiger</h3>
-        <p>Wie man Belastung, Pause und Fortschritt sinnvoll plant.</p>
-        <span class="meta">Platzhalter</span>
+      <div class="article geplant" data-area="sport">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1701824429252-5ab2b467612b?w=400&q=70&auto=format&fit=crop" alt="Handstand auf einer Straße" loading="lazy"></div>
+        <div><h3>Trainingsplanung für Einsteiger</h3><p>Belastung, Pause und Fortschritt sinnvoll planen.</p></div>
+        <div class="meta">Training, geplant</div>
+        <div class="tag">Sport</div>
       </div>
-
-      <div class="karte ki geplant zeigen" data-bereich="ki">
-        <div class="oben"><span class="bereich">KI · Bilder</span><span class="status">Geplant</span></div>
-        <h3>Bilder generieren mit Gemini</h3>
-        <p>Gute und schlechte Prompts im direkten Vergleich.</p>
-        <span class="meta">Platzhalter</span>
+      <div class="article geplant" data-area="ki">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1555532538-dcdbd01d373d?w=400&q=70&auto=format&fit=crop" alt="Beleuchtete Tastatur" loading="lazy"></div>
+        <div><h3>Bilder generieren mit Gemini</h3><p>Gute und schlechte Prompts im direkten Vergleich.</p></div>
+        <div class="meta">Auswertung, geplant</div>
+        <div class="tag">KI</div>
       </div>
-
-      <div class="karte sport geplant zeigen" data-bereich="sport ernaehrung">
-        <div class="oben"><span class="bereich">Sport · Ernährung</span><span class="status">Geplant</span></div>
-        <h3>Grundlagen der Sporternährung</h3>
-        <p>Makronährstoffe, Timing und was davon wirklich zählt.</p>
-        <span class="meta">Platzhalter</span>
+      <div class="article geplant" data-area="sport">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1518214598173-1666bc921d66?w=400&q=70&auto=format&fit=crop" alt="Läufer auf einem Hügel" loading="lazy"></div>
+        <div><h3>Grundlagen der Sporternährung</h3><p>Makronährstoffe, Timing und was davon wirklich zählt.</p></div>
+        <div class="meta">Ernährung, geplant</div>
+        <div class="tag">Sport</div>
       </div>
-
-      <div class="karte ki geplant zeigen" data-bereich="ki">
-        <div class="oben"><span class="bereich">KI · Webdesign</span><span class="status">Geplant</span></div>
-        <h3>Eine Website mit Claude gestalten</h3>
-        <p>Was beim Bau dieser Seite funktioniert hat und was nicht.</p>
-        <span class="meta">Platzhalter</span>
+      <div class="article geplant" data-area="ki">
+        <div class="thumb"><img src="https://images.unsplash.com/photo-1695668548342-c0c1ad479aee?w=400&q=70&auto=format&fit=crop" alt="Server in einem Rechenzentrum" loading="lazy"></div>
+        <div><h3>Eine Website mit Claude gestalten</h3><p>Was beim Bau dieser Seite funktioniert hat und was nicht.</p></div>
+        <div class="meta">Erfahrung, geplant</div>
+        <div class="tag">KI</div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
+</main>
 
-<footer class="fuss">
-  <div class="container">
-    <span>© 2026 · Sport und KI</span>
-    <span><a href="ki.html">KI</a> · <a href="sport.html">Sport</a> · <a href="sport.html#ernaehrung">Ernährung</a></span>
-  </div>
+<footer class="wrap">
+  <span>© 2026, Sport und KI</span>
+  <span>Fotos: <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a> (Unsplash-Lizenz)</span>
 </footer>
 
-<button class="nach-oben" aria-label="Nach oben">↑</button>
-<script src="main.js"></script>
+<script>
+  // Inhalte für die drei Zustände: beide Bereiche, nur Sport, nur KI
+  const inhalte = {
+    alle: {
+      rubriken: [["Alle", "#artikel"], ["Training", "sport.html#training"], ["Ernährung", "sport.html#ernaehrung"], ["Skills", "ki.html"], ["Anleitungen", "skill-bauen.html"]],
+      eyebrow: "<b>Sport</b> und <b>KI</b>, 2026",
+      headline: "Bewegen. Verstehen.<br><em>Aufschreiben.</em>",
+      introLabel: "Worum es geht",
+      intro: "Hier sammle ich, was ich über Training und über künstliche Intelligenz lerne. Kurze Texte, eigene Versuche, ehrliche Auswertungen.",
+      liste: "Neueste Artikel",
+      bild: "https://images.unsplash.com/photo-1459745930869-b3d0d72c3cbb?w=2000&q=75&auto=format&fit=crop",
+      alt: "Surfer unter einer brechenden Welle",
+      credit: ["Jeremy Bishop", "https://unsplash.com/photos/man-surfing-during-daytime-pikyGuAmwpM"]
+    },
+    sport: {
+      rubriken: [["Alle", "#artikel"], ["Training", "sport.html#training"], ["Ernährung", "sport.html#ernaehrung"]],
+      eyebrow: "<b>Sport</b>, 2026",
+      headline: "Training,<br><em>nachvollziehbar.</em>",
+      introLabel: "Sport",
+      intro: "Training, Regeneration und Ernährung. Was ich ausprobiere, was die Forschung dazu sagt und was bei mir funktioniert.",
+      liste: "Artikel zu Sport",
+      bild: "https://images.unsplash.com/photo-1530143311094-34d807799e8f?w=2000&q=75&auto=format&fit=crop",
+      alt: "Läufer auf einem Berg",
+      credit: ["Alessio Soggetti", "https://unsplash.com/photos/man-running-on-the-mountain-GYr9A2CPMhY"]
+    },
+    ki: {
+      rubriken: [["Alle", "#artikel"], ["Skills", "ki.html"], ["Anleitungen", "skill-bauen.html"]],
+      eyebrow: "<b>KI</b>, 2026",
+      headline: "Mit KI arbeiten,<br><em>nicht nur reden.</em>",
+      introLabel: "KI",
+      intro: "Skills, Prompts und Projekte mit Claude. Jeder Artikel leitet aus einem echten Projekt ab, was allgemein gilt.",
+      liste: "Artikel zu KI",
+      bild: "https://images.unsplash.com/photo-1558494949-ef010cbdcc31?w=2000&q=75&auto=format&fit=crop",
+      alt: "Netzwerkkabel in einem Serverschrank",
+      credit: ["Taylor Vick", "https://unsplash.com/photos/cable-network-M5tzZtFCOfs"]
+    }
+  };
+
+  // Großbilder vorladen, damit der Wechsel ohne Verzögerung läuft
+  Object.values(inhalte).forEach(d => { new Image().src = d.bild; });
+
+  let modus = "alle";
+  const knob = document.getElementById("knob");
+  const buttons = document.querySelectorAll("#switch button");
+  const heroImg = document.getElementById("heroImg");
+
+  function setzeModus(neu) {
+    modus = neu;
+    const d = inhalte[modus];
+    document.body.className = modus === "alle" ? "" : "mode-" + modus;
+
+    // Schalter: Knopf unter den aktiven Bereich schieben oder ausblenden
+    buttons.forEach(b => b.classList.toggle("active", b.dataset.mode === modus));
+    const aktiv = [...buttons].find(b => b.dataset.mode === modus);
+    if (aktiv) {
+      knob.style.left = aktiv.offsetLeft + "px";
+      knob.style.width = aktiv.offsetWidth + "px";
+      knob.style.opacity = 1;
+    } else {
+      knob.style.opacity = 0;
+    }
+
+    // Texte, Rubriken und Bild austauschen
+    document.getElementById("rubriken").innerHTML =
+      d.rubriken.map(([name, ziel], i) => `<a href="${ziel}" class="${i === 0 ? "current" : ""}">${name}</a>`).join("");
+    document.getElementById("eyebrow").innerHTML = d.eyebrow;
+    document.getElementById("headline").innerHTML = d.headline;
+    document.getElementById("introLabel").textContent = d.introLabel;
+    document.getElementById("introText").textContent = d.intro;
+    document.getElementById("listTitle").textContent = d.liste;
+    document.getElementById("credit").innerHTML =
+      `Foto: <a href="${d.credit[1]}" target="_blank" rel="noopener">${d.credit[0]}</a>, Unsplash`;
+
+    heroImg.style.opacity = 0;
+    setTimeout(() => { heroImg.src = d.bild; heroImg.alt = d.alt; heroImg.style.opacity = 1; }, heroImg.src ? 250 : 0);
+
+    // Artikel filtern
+    let sichtbar = 0;
+    document.querySelectorAll(".article").forEach(a => {
+      const zeigen = modus === "alle" || a.dataset.area === modus;
+      a.classList.toggle("hidden", !zeigen);
+      if (zeigen) sichtbar++;
+    });
+    document.getElementById("count").textContent = sichtbar + " Artikel";
+  }
+
+  // Zweiter Klick auf denselben Bereich oder Klick aufs Logo: zurück zu beiden
+  buttons.forEach(b => b.addEventListener("click", () => {
+    setzeModus(modus === b.dataset.mode ? "alle" : b.dataset.mode);
+  }));
+  document.getElementById("logo").addEventListener("click", () => setzeModus("alle"));
+
+  setzeModus("alle");
+</script>
 </body>
 </html>
