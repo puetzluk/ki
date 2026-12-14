@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KI – Sport und KI</title>
+  <meta name="description" content="Texte, Anleitungen und Erfahrungen zu Sport, Ernährung und künstlicher Intelligenz.">
+  <link rel="icon" href="bilder/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="ki">
+
+<header class="kopf">
+  <div class="container">
+    <a class="marke" href="index.html">
+      <img src="bilder/logo.svg" alt="">
+      <span><span class="s">Sport</span> und <span class="k">KI</span></span>
+    </a>
+    <button class="menue-knopf" aria-label="Menü">☰</button>
+    <nav class="menue">
+      <a href="index.html">Start</a>
+      <a href="ki.html" class="ki-link aktiv">KI</a>
+      <div class="dd">
+        <a href="sport.html" class="sport-link">Sport ▾</a>
+        <div class="dd-inhalt">
+          <a href="sport.html#training">Training</a>
+          <a href="sport.html#ernaehrung">Ernährung</a>
+        </div>
+      </div>
+      <a href="index.html#artikel">Artikel</a>
+    </nav>
+  </div>
+</header>
+
+<section class="seitenkopf">
+  <div class="container">
+    <span class="etikett ki">Bereich</span>
+    <h1>KI</h1>
+    <p>Anleitungen und Auswertungen aus eigenen Projekten mit Claude. Jeder Artikel leitet aus einem konkreten
+      Projekt allgemeingültige Schritte ab und markiert ehrlich, welche Prompts gut und welche schlecht waren.</p>
+    <div class="unternav">
+      <a href="#anleitungen">Anleitungen</a>
+      <a href="#grundlagen">Grundlagen</a>
+    </div>
+  </div>
+</section>
+
+<section class="unterbereich" id="anleitungen">
+  <div class="container">
+    <h2>Anleitungen <small>/</small></h2>
+    <p>Schritt für Schritt nachbaubar, mit Prompts und Beispielen.</p>
+    <div class="karten">
+      <a class="karte ki zeigen" data-bereich="ki" href="skill-bauen.html">
+        <div class="oben"><span class="bereich">Skills</span><span class="status">Entwurf</span></div>
+        <h3>Einen eigenen Claude-Skill bauen</h3>
+        <p>Am Beispiel eines Anki-Vokabelkarten-Skills: Aufbau, Bausteine, Testen und Verbessern.</p>
+        <span class="meta">Anleitung · Anfänger</span>
+      </a>
+      <div class="karte ki geplant zeigen" data-bereich="ki">
+        <div class="oben"><span class="bereich">Bilder</span><span class="status">Geplant</span></div>
+        <h3>Bilder generieren mit Gemini</h3>
+        <p>Gute und schlechte Prompts im direkten Vergleich.</p>
+        <span class="meta">Platzhalter</span>
+      </div>
+      <div class="karte ki geplant zeigen" data-bereich="ki">
+        <div class="oben"><span class="bereich">Webdesign</span><span class="status">Geplant</span></div>
+        <h3>Eine Website mit Claude gestalten</h3>
+        <p>Was beim Bau dieser Seite funktioniert hat und was nicht.</p>
+        <span class="meta">Platzhalter</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="unterbereich" id="grundlagen">
+  <div class="container">
+    <h2>Grundlagen <small>/</small></h2>
+    <p>Begriffe und Konzepte, die man für die Anleitungen braucht.</p>
+    <div class="karten">
+      <div class="karte ki geplant zeigen" data-bereich="ki">
+        <div class="oben"><span class="bereich">Begriffe</span><span class="status">Geplant</span></div>
+        <h3>Skills, Repos, Agenten, Git</h3>
+        <p>Die wichtigsten Begriffe kurz und verständlich erklärt.</p>
+        <span class="meta">Platzhalter</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="fuss">
+  <div class="container">
+    <span>© 2026 · Sport und KI</span>
+    <span><a href="ki.html">KI</a> · <a href="sport.html">Sport</a> · <a href="sport.html#ernaehrung">Ernährung</a></span>
+  </div>
+</footer>
+
+<button class="nach-oben" aria-label="Nach oben">↑</button>
+<script src="main.js"></script>
+</body>
+</html>

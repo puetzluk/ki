@@ -3,25 +3,176 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>KI – Großes Lernbuch 2.0</title>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@1,700&display=swap" rel="stylesheet">
+  <title>Sport und KI</title>
+  <meta name="description" content="Texte, Anleitungen und Erfahrungen zu Sport, Ernährung und künstlicher Intelligenz.">
+  <link rel="icon" href="bilder/logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-<header>
-  <a class="logo" href="index.html">
-    <img src="bilder/bilder.png" alt="Zur Startseite">
-  </a>
-  <h1>Großes Lernbuch 2.0</h1>
+<header class="kopf">
+  <div class="container">
+    <a class="marke" href="index.html">
+      <img src="bilder/logo.svg" alt="">
+      <span><span class="s">Sport</span> und <span class="k">KI</span></span>
+    </a>
+    <button class="menue-knopf" aria-label="Menü">☰</button>
+    <nav class="menue">
+      <a href="index.html" class="aktiv">Start</a>
+      <a href="ki.html" class="ki-link">KI</a>
+      <div class="dd">
+        <a href="sport.html" class="sport-link">Sport ▾</a>
+        <div class="dd-inhalt">
+          <a href="sport.html#training">Training</a>
+          <a href="sport.html#ernaehrung">Ernährung</a>
+        </div>
+      </div>
+      <a href="#artikel">Artikel</a>
+    </nav>
+  </div>
 </header>
 
-<main>
-  <h2>KI</h2>
-  <ul>
-    <li><a href="skill-bauen.html">Einen eigenen Claude-Skill bauen am Beispiel Anki-Karten</a></li>
-  </ul>
-</main>
+<!-- ===== Hero ===== -->
+<section class="hero">
+  <div class="raster-bg"></div>
+  <div class="blob sport"></div>
+  <div class="blob ki"></div>
 
+  <div class="container">
+    <p class="vorzeile">Lernen · Trainieren · Verstehen</p>
+    <h1><span class="s">Sport</span><span class="u">und</span><span class="k">KI</span></h1>
+
+    <svg class="puls" viewBox="0 0 640 80" aria-hidden="true">
+      <defs>
+        <linearGradient id="verlauf" x1="0" x2="1">
+          <stop offset="0" stop-color="#e8562a"/>
+          <stop offset=".55" stop-color="#e8562a"/>
+          <stop offset=".7" stop-color="#3a74f0"/>
+          <stop offset="1" stop-color="#3a74f0"/>
+        </linearGradient>
+      </defs>
+      <path d="M0 40 H170 L190 12 L215 70 L235 25 L250 40 H360 L380 40 L420 15 L460 40 L500 65 L540 40 H640"
+            fill="none" stroke="url(#verlauf)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+
+    <p class="lead">Zwei Themen, ein Ansatz: Dinge selbst ausprobieren, verstehen und aufschreiben.
+      Hier sammle ich Anleitungen zu künstlicher Intelligenz und Texte über Training und Ernährung.</p>
+
+    <div class="knoepfe">
+      <a class="knopf sport" href="sport.html">Zum Sport →</a>
+      <a class="knopf ki" href="ki.html">Zur KI →</a>
+    </div>
+  </div>
+  <a class="scroll-hinweis" href="#welten">Scrollen ↓</a>
+</section>
+
+<!-- ===== Zwei Welten ===== -->
+<section class="abschnitt" id="welten">
+  <div class="container">
+    <span class="etikett sport zeigen">Worum es geht</span>
+    <h2 class="zeigen">Körper und Kopf</h2>
+    <p class="einleitung zeigen">Sport lehrt Geduld, Wiederholung und messbaren Fortschritt. Mit KI ist es ähnlich:
+      Wer versteht, wie die Werkzeuge funktionieren, holt deutlich mehr heraus. Beide Bereiche sind hier
+      getrennt sortiert, aber unter einem Dach.</p>
+
+    <div class="zwei">
+      <a class="welt sport zeigen" href="sport.html">
+        <div class="gross">Sport</div>
+        <p>Training, Regeneration und Ernährung, möglichst wissenschaftlich begründet.</p>
+        <div class="unter"><span class="chip">Training</span><span class="chip">Ernährung</span><span class="chip">Regeneration</span></div>
+      </a>
+      <a class="welt ki zeigen" href="ki.html">
+        <div class="gross">KI</div>
+        <p>Anleitungen aus eigenen Projekten mit Claude: Skills, Prompts, Werkzeuge, ehrlich ausgewertet.</p>
+        <div class="unter"><span class="chip">Skills</span><span class="chip">Prompts</span><span class="chip">Projekte</span></div>
+      </a>
+    </div>
+
+    <div class="zahlen">
+      <div class="zahl zeigen"><b data-ziel="3">0</b><span>Sport-Artikel in Planung</span></div>
+      <div class="zahl zeigen"><b data-ziel="4">0</b><span>KI-Artikel (1 im Entwurf)</span></div>
+      <div class="zahl zeigen"><b data-ziel="2">0</b><span>Bereiche unter einem Dach</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== Artikel ===== -->
+<section class="abschnitt dunkler" id="artikel">
+  <div class="container">
+    <span class="etikett ki zeigen">Artikel</span>
+    <h2 class="zeigen">Neueste Texte</h2>
+    <p class="einleitung zeigen">Gestrichelte Karten sind geplant und erscheinen nach und nach.</p>
+
+    <div class="filter">
+      <button class="aktiv" data-filter="alle">Alle</button>
+      <button data-filter="ki">KI</button>
+      <button data-filter="sport">Sport</button>
+      <button data-filter="ernaehrung">Ernährung</button>
+    </div>
+
+    <div class="karten">
+      <a class="karte ki zeigen" data-bereich="ki" href="skill-bauen.html">
+        <div class="oben"><span class="bereich">KI · Skills</span><span class="status">Entwurf</span></div>
+        <h3>Einen eigenen Claude-Skill bauen</h3>
+        <p>Schritt für Schritt am Beispiel eines Anki-Vokabelkarten-Skills: Aufbau, Bausteine, Testen.</p>
+        <span class="meta">Anleitung · Anfänger</span>
+      </a>
+
+      <div class="karte sport geplant zeigen" data-bereich="sport">
+        <div class="oben"><span class="bereich">Sport · Regeneration</span><span class="status">Geplant</span></div>
+        <h3>Eisbaden – was sagt die Forschung?</h3>
+        <p>Eine kurze wissenschaftliche Arbeit zu Kälteexposition, Wirkung und Grenzen.</p>
+        <span class="meta">Platzhalter</span>
+      </div>
+
+      <div class="karte ki geplant zeigen" data-bereich="ki">
+        <div class="oben"><span class="bereich">KI · Grundlagen</span><span class="status">Geplant</span></div>
+        <h3>Grundbegriffe: Skills, Repos, Agenten, Git</h3>
+        <p>Die wichtigsten Begriffe kurz und verständlich erklärt.</p>
+        <span class="meta">Platzhalter</span>
+      </div>
+
+      <div class="karte sport geplant zeigen" data-bereich="sport">
+        <div class="oben"><span class="bereich">Sport · Training</span><span class="status">Geplant</span></div>
+        <h3>Trainingsplanung für Einsteiger</h3>
+        <p>Wie man Belastung, Pause und Fortschritt sinnvoll plant.</p>
+        <span class="meta">Platzhalter</span>
+      </div>
+
+      <div class="karte ki geplant zeigen" data-bereich="ki">
+        <div class="oben"><span class="bereich">KI · Bilder</span><span class="status">Geplant</span></div>
+        <h3>Bilder generieren mit Gemini</h3>
+        <p>Gute und schlechte Prompts im direkten Vergleich.</p>
+        <span class="meta">Platzhalter</span>
+      </div>
+
+      <div class="karte sport geplant zeigen" data-bereich="sport ernaehrung">
+        <div class="oben"><span class="bereich">Sport · Ernährung</span><span class="status">Geplant</span></div>
+        <h3>Grundlagen der Sporternährung</h3>
+        <p>Makronährstoffe, Timing und was davon wirklich zählt.</p>
+        <span class="meta">Platzhalter</span>
+      </div>
+
+      <div class="karte ki geplant zeigen" data-bereich="ki">
+        <div class="oben"><span class="bereich">KI · Webdesign</span><span class="status">Geplant</span></div>
+        <h3>Eine Website mit Claude gestalten</h3>
+        <p>Was beim Bau dieser Seite funktioniert hat und was nicht.</p>
+        <span class="meta">Platzhalter</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="fuss">
+  <div class="container">
+    <span>© 2026 · Sport und KI</span>
+    <span><a href="ki.html">KI</a> · <a href="sport.html">Sport</a> · <a href="sport.html#ernaehrung">Ernährung</a></span>
+  </div>
+</footer>
+
+<button class="nach-oben" aria-label="Nach oben">↑</button>
+<script src="main.js"></script>
 </body>
 </html>
